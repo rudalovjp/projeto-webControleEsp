@@ -18,6 +18,9 @@ app.post('api/comando', rotaLed.enviaComando);
 //rota boia
 app.get('/api/statusBoia', rotaBoia.lerStatus);
 
+app.get('/api/sensorDht', rotaSensor.lerDadosSensor);
+app.get('/api/sensorUmidade', rotaSensorSolo.lerSensorSolo);
+
 const porta = 3000;
 app.listen(porta, () => {
     console.log(`Servidor iniciado http://localhost:${porta}`);

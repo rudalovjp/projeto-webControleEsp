@@ -10,6 +10,11 @@ const MQTT_PASSWORD = "TesteSenai1";
 const TOPICO_STATUS = "aulaLed/10/status";
 const TOPICO_COMANDO_LED = "aulaLed/10/estadoLed";
 const STATUS_BOIA = "projeto/10/statusBoia";
+const TEMPERATURA = "projeto/10/temperatura";
+const UMIDADE = "projeto/10/umidade";
+const SENSOR_SOLO = "projeto/10/sensorUmidade";
+const CONDICAO_SOLO = "projeto/10/condicaoSolo";
+
 
 let mqttClient;
 let subscriptions = {};
@@ -47,6 +52,30 @@ function conectarMqtt() {
                 console.log(`Inscrito no tópico: ${TOPICO_COMANDO_LED}`);
             }
         })
+        mqttClient.subscribe(TEMPERATURA, (err) => {
+            if(!err)
+            {
+                console.log(`Inscrito no tópico: ${TEMPERATURA}`);
+            }
+        })
+        mqttClient.subscribe(UMIDADE, (err) => {
+            if(!err)
+            {
+                console.log(`Inscrito no tópico: ${UMIDADE}`);
+            }
+        })
+        mqttClient.subscribe(SENSOR_SOLO, (err) => {
+            if(!err)
+            {
+                console.log(`Inscrito no tópico: ${SENSOR_SOLO}`);
+            }
+        })
+        mqttClient.subscribe(CONDICAO_SOLO, (err) => {
+            if(!err)
+            {
+                console.log(`Inscrito no tópico: ${CONDICAO_SOLO}`);
+            }
+        })
     })
 
     mqttClient.on('message', (topic, message) => {
@@ -78,4 +107,4 @@ function publicar(topic, message){
 }
 
 conectarMqtt();
-export{publicar, onMessage, TOPICO_STATUS, TOPICO_COMANDO_LED, STATUS_BOIA};
+export{publicar, onMessage, TOPICO_STATUS, TOPICO_COMANDO_LED, STATUS_BOIA, TEMPERATURA, UMIDADE, SENSOR_SOLO, CONDICAO_SOLO};
